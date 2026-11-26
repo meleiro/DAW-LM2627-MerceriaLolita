@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercería Lolota</title>
+</head>
+<body>
+    <!-- Acceso directo al contenido principal. -->
+    <a href="#contenido">Saltar al contenido principal</a>
+    <header id="inicio">
+        <h1>Mercería Lolota</h1>
+        <p>Ropa interior para mujeres jubiladas.</p>
+        <nav aria-label="Navegación principal">
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#catalogo">Catálogo</a></li>
+                <li><a href="#pedido">Pedido</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="contenido">
+        <section id="catalogo">
+            <h2>Catálogo de productos</h2>
+            <!-- GET incorpora los campos con name a la URL. -->
+            <form action="" method="get">
+                <p>
+                    <label for="buscar">Buscar producto:</label>
+                    <input type="search" id="buscar" name="buscar">
+                </p>
+                <p>
+                    <label for="categoria">Categoría:</label>
+                    <select id="categoria" name="categoria">
+                        <option value="">Todas</option>
+                        <option value="bragas">Bragas</option>
+                        <option value="sujetadores">Sujetadores</option>
+                        <option value="camisetas">Camisetas interiores</option>
+                    </select>
+                </p>
+                <button type="submit">Buscar</button>
+            </form>
+            <!-- Catálogo estático de ejemplo. -->
+            <article><h3>Braga de algodón</h3><p>Precio: 8,50 €</p></article>
+            <article><h3>Braga de cintura alta</h3><p>Precio: 10,00 €</p></article>
+            <article><h3>Sujetador sin aros</h3><p>Precio: 19,90 €</p></article>
+            <article><h3>Sujetador de cierre delantero</h3><p>Precio: 24,50 €</p></article>
+            <article><h3>Camiseta interior térmica</h3><p>Precio: 15,00 €</p></article>
+        </section>
+        <section id="pedido">
+            <h2>Solicitud de pedido</h2>
+            <p>Práctica educativa: utiliza exclusivamente datos y documentos ficticios.</p>
+            <!-- Ruta de ejemplo sin servidor implementado. multipart permite adjuntar archivos. -->
+            <form id="formPedido" action="/pedidos" method="post" enctype="multipart/form-data">
+                <fieldset>
+                    <legend>Datos de la clienta</legend>
+                    <p><label for="nombre">Nombre:</label>
+                        <input type="text" id="nombre" name="nombre"></p>
+                    <p><label for="apellidos">Apellidos:</label>
+                        <input type="text" id="apellidos" name="apellidos"></p>
+                    <p><label for="email">Correo electrónico:</label>
+                        <input type="email" id="email" name="email"></p>
+                    <p><label for="password">Contraseña ficticia:</label>
+                        <input type="password" id="password" name="password"></p>
+                    <p><label for="telefono">Teléfono:</label>
+                        <input type="tel" id="telefono" name="telefono"></p>
+                    <p><label for="direccion">Dirección:</label>
+                        <input type="text" id="direccion" name="direccion"></p>
+                    <p><label for="cp">Código postal:</label>
+                        <input type="text" id="cp" name="cp"></p>
+                </fieldset>
+                <fieldset>
+                    <legend>Datos del producto</legend>
+                    <!-- optgroup agrupa las opciones del desplegable. -->
+                    <p><label for="producto">Producto:</label>
+                        <select id="producto" name="producto">
+                            <option value="">Selecciona un producto</option>
+                            <optgroup label="Bragas">
+                                <option value="braga_algodon">Braga de algodón</option>
+                                <option value="braga_alta">Braga de cintura alta</option>
+                            </optgroup>
+                            <optgroup label="Sujetadores">
+                                <option value="sujetador_sin_aros">Sujetador sin aros</option>
+                                <option value="sujetador_delantero">Sujetador de cierre delantero</option>
+                            </optgroup>
+                            <optgroup label="Camisetas interiores">
+                                <option value="camiseta_termica">Camiseta interior térmica</option>
+                            </optgroup>
+                        </select></p>
+                    <p><label for="talla">Talla orientativa:</label>
+                        <select id="talla" name="talla">
+                            <option value="">Selecciona una talla</option>
+                            <option value="S">S</option><option value="M">M</option>
+                            <option value="L">L</option><option value="XL">XL</option>
+                            <option value="XXL">XXL</option>
+                        </select></p>
+                    <p><label for="cantidad">Unidades:</label>
+                        <input type="number" id="cantidad" name="cantidad"></p>
+                    <p><label for="color">Color preferido:</label>
+                        <input type="color" id="color" name="color" value="#ffffff"></p>
+                    <!-- El rango define la escala de preferencia. -->
+                    <p><label for="sujecion">Preferencia de sujeción (0 a 10):</label>
+                        <input type="range" id="sujecion" name="sujecion" min="0" max="10" value="5"></p>
+                    <fieldset>
+                        <legend>Preferencias adicionales (varias opciones)</legend>
+                        <label><input type="checkbox" name="preferencias" value="algodon"> Algodón</label>
+                        <label><input type="checkbox" name="preferencias" value="sin_costuras"> Sin costuras</label>
+                        <label><input type="checkbox" name="preferencias" value="tejido_elastico"> Tejido elástico</label>
+                    </fieldset>
+                </fieldset>
+                <fieldset>
+                    <legend>Entrega y documentación</legend>
+                    <p><label for="fecha">Fecha preferida de entrega:</label>
+                        <input type="date" id="fecha" name="fecha"></p>
+                    <fieldset>
+                        <legend>Modalidad de entrega (una opción)</legend>
+                        <label><input type="radio" name="entrega" value="domicilio"> A domicilio</label>
+                        <label><input type="radio" name="entrega" value="tienda"> Recogida en tienda</label>
+                    </fieldset>
+                    <p><label for="justificante">Justificante de jubilación ficticio (PDF):</label>
+                        <input type="file" id="justificante" name="justificante" accept=".pdf,application/pdf"></p>
+                    <p><label for="comentarios">Comentarios:</label></p>
+                    <textarea id="comentarios" name="comentarios" rows="5"></textarea>
+                    <p><label><input type="checkbox" name="jubilada" value="si"> Confirmo que soy jubilada (simulación)</label></p>
+                    <p><label><input type="checkbox" name="condiciones" value="aceptadas"> Acepto las condiciones del pedido</label></p>
+                </fieldset>
+                <p>
+                    <button type="submit">Realizar pedido</button>
+                    <button type="reset">Limpiar formulario</button>
+                    <button type="button" id="ayuda">Mostrar ayuda</button>
+                </p>
+            </form>
+            <h3>Resultado del pedido</h3>
+            <p id="resultado" role="status"></p>
+        </section>
+    </main>
+    <footer><p>Mercería Lolota — Proyecto educativo</p></footer>
+</body>
+</html>
